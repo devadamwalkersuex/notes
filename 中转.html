@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>无法访问页面</title>
+<style>
+*{box-sizing:border-box;}
+
+html,body{height:100%;}
+body{
+  margin:0;
+  padding:24px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  min-height:100dvh;
+  background:#f5f7fb;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+
+/* ===== 卡片 ===== */
+.relay{
+  width:100%;
+  max-width:440px;
+  padding:28px 22px 22px;
+  border:1px solid #edf1f7;
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 8px 28px rgba(31,41,55,.07);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:#1f2937;
+  text-align:center;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.relay .relay__icon{
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 14px;
+  line-height:0;
+}
+.relay .relay__icon img{
+  display:block;
+  width:auto;height:auto;
+  max-width:100%;max-height:64px;
+  border:0;
+}
+
+.relay .relay__title{
+  margin:0 0 8px;
+  font-size:20px;font-weight:600;line-height:1.4;
+  color:#111827;
+}
+
+.relay .relay__desc{
+  margin:0;
+  font-size:14px;line-height:1.7;
+  color:#6b7280;
+  word-break:break-word;
+}
+
+/* ===== 按钮 ===== */
+.relay .relay__btn{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  width:100%;height:44px;
+  margin:22px 0 0;padding:0 16px;
+  border:0;border-radius:9px;
+  font-family:inherit;font-size:15px;font-weight:500;line-height:1;color:#fff;
+  white-space:nowrap;
+  cursor:pointer;overflow:hidden;
+  background:linear-gradient(135deg,#4f9dff,#2f7bf0);
+  box-shadow:0 6px 14px rgba(64,158,255,.30);
+  -webkit-appearance:none;appearance:none;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.relay .relay__btn:hover{transform:translateY(-1px);filter:brightness(1.04);box-shadow:0 9px 20px rgba(64,158,255,.38);}
+.relay .relay__btn:active{transform:translateY(0) scale(.985);}
+.relay .relay__btn:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;}
+
+/* 流光：transform 驱动，不触发重排 */
+.relay .relay__btn::after{
+  content:"";
+  position:absolute;top:0;left:0;
+  width:55%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+  transform:translateX(-120%) skewX(-22deg);
+  animation:relay-stream 3.4s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes relay-stream{
+  0%  {transform:translateX(-120%) skewX(-22deg);}
+  50% {transform:translateX(240%)  skewX(-22deg);}
+  100%{transform:translateX(240%)  skewX(-22deg);}
+}
+
+/* ===== 链接展示：唯一地址来源，移动端可长按整段选中 ===== */
+.relay .relay__url{
+  margin:14px 0 0;
+  padding:10px 12px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;line-height:1.6;color:#64748b;
+  text-align:left;
+  background:#f7f9fc;
+  border:1px dashed #e4eaf2;
+  border-radius:8px;
+  word-break:break-all;
+  -webkit-user-select:all;user-select:all;
+}
+
+/* ===== 提示条 ===== */
+.relay-toast{
+  position:fixed;left:50%;bottom:36px;
+  transform:translate(-50%,10px);
+  padding:9px 18px;
+  border-radius:10px;
+  background:rgba(17,24,39,.86);
+  color:#fff;font-size:13.5px;line-height:1;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  white-space:nowrap;
+  opacity:0;visibility:hidden;
+  transition:opacity .22s ease,transform .22s ease,visibility .22s;
+  z-index:9999;pointer-events:none;
+}
+.relay-toast.is-show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+
+/* ===== 适配 ===== */
+@media (max-width:420px){
+  .relay{padding:24px 16px 18px;border-radius:14px;}
+  .relay .relay__title{font-size:18px;}
+}
+@media (max-width:360px){
+  .relay .relay__btn{height:46px;}
+  .relay-toast{white-space:normal;max-width:80vw;text-align:center;}
+}
+@media (prefers-reduced-motion:reduce){
+  .relay .relay__btn::after{animation:none;opacity:0;}
+  .relay .relay__btn{transition:none;}
+  .relay-toast{transition:opacity .01s linear;}
+}
+</style>
+</head>
+<body>
+
+<main class="relay" role="region" aria-label="链接中转">
+  <div class="relay__icon">
+    <img src="https://wkbjcloudbos.bdimg.com/v1/docconvert4121/bd9e50914f3a20325422c254cc809f62/rtcs/wkpceditor/cee917a79515bb5c3447b42260207170/image/6efb929d778938e1b212b1f44ff6fe06.png?authorization=bce-auth-v1%2F46dc8cc346744dad800651823a96d9cd%2F2026-11-11T05%3A18%3A44Z%2F311040000%2Fhost%2F365974a01bba2b3d1ad97fccaf62346614a0a8b2d33b1d8dbcbac157e8fd197f&amp;responseContentType=image%2Fpng&amp;responseCacheControl=max-age%3D3600&amp;responseExpires=Wed%2C%2011%20Nov%202026%2014%3A18%3A44%20%2B0800&amp;token=eyJ0eXAiOiJKSVQiLCJ2ZXIiOiIxLjAiLCJhbGciOiJIUzI1NiIsImV4cCI6MjEwNTQxNDMyNCwidXJpIjp0cnVlLCJwYXJhbXMiOlsicmVzcG9uc2VDb250ZW50VHlwZSIsInJlc3BvbnNlQ2FjaGVDb250cm9sIiwicmVzcG9uc2VFeHBpcmVzIl19.aT41p4UQXKMBGsFggj6M%2F9ML1QzwokeuS3WtmOnI3uM%3D.2105414324" alt="">
+  </div>
+
+  <h1 class="relay__title">无法访问页面</h1>
+  <p class="relay__desc">链接在当前环境无法直接打开，请点击「复制链接」<br>粘贴到浏览器地址栏访问</p>
+
+  <button class="relay__btn" id="relayCopy" type="button">复制链接</button>
+
+  <!-- 目标链接：只改这一处，复制按钮与下方展示内容都会同步 -->
+  <p class="relay__url" id="relayUrl">https://devadamwalkersuex.github.io/notes/1.html</p>
+</main>
+
+<div class="relay-toast" id="relayToast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var copyBtn = document.getElementById('relayCopy');
+  var toast   = document.getElementById('relayToast');
+  var urlBox  = document.getElementById('relayUrl');
+  var timer   = null;
+
+  if (!copyBtn) return;
+
+  function getUrl() {
+    return urlBox ? urlBox.textContent.trim() : '';
+  }
+
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('is-show');
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      toast.classList.remove('is-show');
+    }, 1600);
+  }
+
+  // 降级方案：非 HTTPS / 微信内置浏览器 / 旧内核
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copy() {
+    var target = getUrl();
+    if (!target) {
+      showToast('未配置链接');
+      return;
+    }
+    var done = function (ok) {
+      showToast(ok ? '复制成功' : '复制失败，请长按下方链接手动复制');
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      try {
+        navigator.clipboard.writeText(target).then(
+          function () { done(true); },
+          function () { done(legacyCopy(target)); }
+        );
+        return;
+      } catch (e) { /* 继续走降级 */ }
+    }
+    done(legacyCopy(target));
+  }
+
+  copyBtn.addEventListener('click', copy);
+})();
+</script>
+
+</body>
+</html>
